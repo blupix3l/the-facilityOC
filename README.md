@@ -1,149 +1,325 @@
 # THE FACILITY
 
-Browser-based first-person psychological survival horror. You are the sole IT
-contractor for MLP — Molloy Park Legal & Procurement — locked inside an
-abandoned-looking building from midnight to 6:00 AM while a nightly crew
-rearranges the rooms. Something in the building is not on the crew roster.
+**A browser-based first-person psychological survival horror game.**
 
-No audio by design (deprioritized). The horror is visual: bodycam rendering,
-grain, darkness, doors that should not be where they are.
+You are the sole IT contractor for MLP — Molloy Park Legal & Procurement. Your shift runs from midnight until 6:00 AM inside a building where rooms, doors and familiar routes cannot always be trusted.
+
+The building has a nightly crew. Something else is inside.
+
+No audio by design. The horror is visual: bodycam effects, darkness, strange room layouts, surveillance and an entity that may be closer than you think.
+
+---
 
 ## Requirements
 
-- Node.js 18+ (tested on Node 24 / npm 11)
-- A WebGL-capable browser (Edge/Chrome/Firefox). Edge/Chrome recommended.
-- No audio hardware required.
+- Node.js 18 or newer
+- npm
+- A modern WebGL-capable browser (Chrome or Edge recommended)
+- Windows, Linux or macOS
 
-## Install & Run
+## Installation & Running
 
-From `My STuff\Loose-Scripts\the-facility`:
+Clone the repository:
 
-```bat
-npm.cmd install      # three.js is vendored locally; puppeteer-core is dev-only
-npm.cmd start        # serves the game at http://localhost:5179
+```bash
+git clone https://github.com/blupix3l/the-facilityOC.git
+cd the-facilityOC
 ```
 
-Open http://localhost:5179 in your browser, click **New Game (6 hours)**.
+Install dependencies:
 
-Note (Windows): plain `npm` may be blocked by PowerShell execution policy;
-use `npm.cmd`.
+```bash
+npm install
+```
+
+Start the local server:
+
+```bash
+npm start
+```
+
+Open:
+
+**http://localhost:5179**
+
+On Windows PowerShell, use `npm.cmd` if the `npm` command is blocked by execution policy.
+
+---
+
+## Gameplay
+
+### The Night Shift
+
+- Your shift runs from **00:00 to 06:00**.
+- One in-game minute equals **30 real-world seconds**.
+- A complete uninterrupted shift takes approximately **3 real-world hours**.
+- The game clock advances during normal gameplay.
+- Reaching 06:00 triggers the dawn ending sequence.
+
+### Difficulty
+
+Three difficulty settings are available:
+
+| Difficulty | Flashlight drain | Hunger drain | Sprint drain |
+|---|---:|---:|---:|
+| Casual | 0.28%/s | 0.10%/s | 18/s |
+| Standard | 0.40%/s | 0.13%/s | 22/s |
+| Nightmare | 0.55%/s | 0.17%/s | 26/s |
+
+Difficulty also affects stamina regeneration, food effectiveness, capture penalties and IT's movement behaviour.
+
+### Hunger
+
+Hunger decreases over time.
+
+- Food pickups restore hunger.
+- Low hunger reduces movement effectiveness.
+- Low hunger also affects stamina regeneration.
+- Running out of hunger triggers the blackout ending.
+
+### Stamina
+
+- Sprinting consumes stamina.
+- Walking and standing allow stamina to regenerate.
+- Exhaustion prevents sprinting until stamina recovers.
+- Low hunger makes stamina management more difficult.
+
+### Flashlight & Battery
+
+The flashlight consumes battery while switched on.
+
+Battery drain depends on difficulty:
+
+- Casual: 0.28% per second
+- Standard: 0.40% per second
+- Nightmare: 0.55% per second
+
+Batteries can be found throughout the facility.
+
+### Beds
+
+Beds allow you to sleep and advance the in-game clock.
+
+However, sleeping does not make the building safe. Hunger continues to decrease, and IT continues following its own schedule.
+
+### IT
+
+IT roams the facility permanently.
+
+Its visible manifestation is conditional:
+
+- You must carry at least one accessory.
+- Your stamina must be at least 70.
+
+IT can investigate your last known position, pursue you and retreat after encounters.
+
+### Accessories
+
+Accessories include:
+
+- Hat
+- Gloves
+- Photo ID badge
+- Cane
+
+Accessories are hidden throughout the building.
+
+Carrying accessories affects IT's ability to manifest. The cane also interacts with a special door.
+
+### Security & Tracking Events
+
+Every **10 in-game minutes**, a tracking event occurs.
+
+- The event lasts 5 real-world seconds.
+- A tracking indicator appears on the minimap.
+- IT receives updated information about your position during the event.
+
+Be careful about where you are when the tracking system activates.
+
+### Security Camera System
+
+The Security Office contains a CCTV console connected to eight camera feeds.
+
+You can switch between feeds while using the console.
+
+Camera feeds include areas such as:
+
+- Main Hall
+- Storage
+- Psych
+- Dorm A
+- Cafeteria
+- Medical
+- Lounge
+- Archive
+
+### Doors & Portals
+
+The facility contains 23 connected rooms.
+
+Some doors use non-Euclidean portal behaviour, allowing traversal to a different connected location.
+
+A special cane door requires the cane to open.
+
+The building's room names, signs and minimap remain consistent, even when door connections behave unexpectedly.
+
+---
 
 ## Controls
 
 | Input | Action |
-| --- | --- |
-| Click canvas | Capture the mouse (look around) |
-| `W A S D` | Move |
-| `Shift` | Sprint (drains stamina) |
-| `Mouse` | Look |
-| `F` | Toggle flashlight (drains battery; brighter than ambient) |
-| `Tab` / `M` | Large map overlay |
-| `E` | Interact: pick up batteries / food / hats, use bed, meet IT, security console |
-| `A/D` (in feeds) | Sweep between the 8 camera feeds while at the security console |
-| `Ctrl+Shift+F` | Dev cheat: refill the flashlight battery (no light toggle) |
-| `Esc` | Pause menu (mouse released) |
+|---|---|
+| W A S D | Movement |
+| Mouse | Look around |
+| Shift | Sprint |
+| F | Toggle flashlight |
+| E | Interact |
+| M / Tab | Large map |
+| Esc | Pause |
+| A / D | Switch CCTV feeds while using the console |
+| Ctrl + Shift + F | Developer shortcut: refill flashlight battery |
 
-Interaction prompts appear at screen center when you look at a usable object.
+Click the game canvas to capture the mouse.
 
-## How It Plays
+Interaction prompts appear when looking at usable objects.
 
-- **Shift length.** One run is 6 in-game hours (00:00 → 06:00); each game
-  minute is 2.5 real seconds (~15 minutes per run of continuous surviving).
-- **Hunger.** Rises while awake, faster while sprinting. Eat food pickups.
-  Zero hunger triggers the dazed-blackout ending (run over).
-- **Stamina.** Sprint drains it; walking regenerates it slowly. Exhausted =
-  you walk.
-- **Battery.** The flashlight drains 0.28/0.4/0.55 %/s (Casual/Standard/Nightmare
-  — reference pacing). Find batteries across desk/shelf/cabinet spots; nine
-  spawn per run from 20 rooms, each worth +45%.
-- **Beds.** 21 beds are scattered in dorms/infirmary. Sleeping skips ahead
-  but hunger keeps ticking — and IT keeps its own schedule during the skip.
-- **Security console.** The monitor wall in the Security Office connects to
-  8 camera feeds (Main Hall, Storage, Psych, Dorm A, Cafeteria, Medical,
-  Lounge, Archive). Sit down and watch live while the night still burns
-  real minutes — and while IT keeps its own schedule. A/D sweeps feeds.
-- **Cafeteria.** The serving line is always stocked (6 rations, it's the
-  reliable food room).
-- **Accessories (4).** A hat, gloves(warmth), a photo ID badge and a cane
-  are hidden in the building. Each one you carry makes you *eligible* for
-  IT to manifest. Fewer accessories = longer safe stretches. The cane door
-  (a door with a cane leaning beside it) only opens while you carry the
-  cane — do you keep the cane that opens shortcuts, or dump it somewhere
-  far from your route?
-- **0:00 track events.** Every 10 in-game minutes, the building's nightly
-  security system pings active access control tags for 5 seconds and your
-  bodycam faithfully uploads your position to whoever is watching. During
-  the ping a red marker with a pulsing ring appears on the minimap — it
-  moves live with IT's real position (even when IT is hidden), because
-  IT is being fed your coordinates every frame during the event. Don't
-  be where it stops.
-- **IT.** Roams the building permanently (reference mechanics): it
-  manifests visibly only while you carry an accessory and your stamina
-  is 70+, hides for 10 s if you stare at it from 16 m away, chases when
-  it sees you within 14 m, loses interest after 4 s without sight and
-  instead probes your last-known position. After each capture it retreats
-  to the Psych Ward for a stretch.
-- **06:00.** If you make it to dawn (with a grace window for the last
-  stretch), the ending rolls: they let you out, re-badge you, and you do
-  it again tomorrow. Basic food/lodging is payroll-deductible.
+---
 
-## Layout & Seed
+## Settings
 
-The building has 23 connected rooms. A run seed shuffles door mechanism
-`20%` of doors are true portal pairs (walk through, arrive somewhere
-*coherent elsewhere* — same topology, non-euclidean traversal to break
-repeated-passage mindmaps), one door is the cane door. Room names, signs
-and the minimap stay fixed; the horror is *which* door goes where.
+The game includes the following configurable settings:
 
-## Saves & Settings
+| Setting | Range / Options | Default |
+|---|---|---|
+| Brightness | 0.60–1.60 | 1.20 |
+| Mouse sensitivity | 0.30–2.20 | 0.60 |
+| Field of view | 55–100 | 72 |
+| Graphics quality | Low / Medium / High | High |
+| Camera effects | Bodycam On / Flat Off | Off |
+| Minimap | Always / Events Only / Hidden | Always |
 
-Settings and mid-run autosaves (every 25 s) persist in
-`localStorage` (`facility.settings.v1`, `facility.save.v1`). Continue
-appears on the title screen after an autosave. Reset from the pause menu.
+Graphics quality changes take effect on the next run.
 
-## Tests
+Settings are saved locally in your browser.
 
-```bat
-node tests\layout.test.mjs   # layout/A*/LOS/door-geometry guards (no browser)
-node tests\smoke.mjs         # headless Edge boot + ping + screenshots
-node tests\smoke2.mjs        # minimap ping-forcing, blackout ending, rerun reset
-node tests\smoke3.mjs        # door traversal + collision, IT movement/investigation
-node tests\check_leafs.mjs   # numeric leaf pose check for all 38 doors
-node tests\check_e.mjs       # [E] interact: tap open/toggle + re-press (input bugs)
-node tests\check_investigate.mjs  # IT investigate progress + model sync
-node tests\check_cam.mjs     # CCTV console + pickup-look freeze + cafeteria food
+---
+
+## Saves
+
+The game uses browser `localStorage` for persistence.
+
+Storage keys:
+
+- `facility.settings.v1` — settings
+- `facility.save.v1` — game save
+
+Mid-run autosaves occur every 25 seconds.
+
+The Continue option becomes available when a valid autosave exists.
+
+Save data is stored locally in the browser and is not automatically synchronised across devices.
+
+---
+
+## Technology Stack
+
+- JavaScript ES Modules
+- Three.js 0.160.1
+- HTML5
+- CSS3
+- Node.js
+- Puppeteer Core for automated browser testing
+
+Three.js is included locally through the `vendor/` directory.
+
+No external API credentials are required.
+
+---
+
+## Project Structure
+
+```text
+the-facilityOC/
+│
+├── index.html
+├── server.mjs
+├── package.json
+├── package-lock.json
+├── README.md
+│
+├── css/
+│   └── style.css
+│
+├── src/
+│   ├── main.js
+│   ├── ui.js
+│   ├── hud.js
+│   ├── player.js
+│   ├── entity.js
+│   ├── minimap.js
+│   ├── nav.js
+│   ├── postfx.js
+│   │
+│   ├── core/
+│   │   ├── input.js
+│   │   └── state.js
+│   │
+│   └── world/
+│       ├── build.js
+│       ├── furniture.js
+│       ├── map.js
+│       └── pickups.js
+│
+├── tests/
+│
+└── vendor/
+    └── three.module.js
 ```
 
-The smoke test screenshots land in `tests\shot_*.png`.
+---
 
-## Project Layout
+## Testing
 
-```
-index.html            entry + HUD/screens DOM (importmap → vendored three.js)
-css/style.css         bodycam scanlines, HUD, screens
-server.mjs            tiny static server, port 5179
-src/
-  main.js             Game class: loop, saves, track-ping, travel, endings
-  core/state.js       constants + settings/state shapes
-  core/input.js       keyboard/pointer-lock input
-  nav.js              nav grid, A*, line-of-sight
-  player.js           movement, stats, interaction ray
-  entity.js           IT states (dormant/search/return/encounter)
-  world/map.js        room/door/window defs + portal & cane-door seeding
-  world/build.js      geometry/materials/instancing for the whole facility
-  world/furniture.js  beds, ceiling hats, food/battery spots
-  world/pickups.js    battery/food/hat/cane pickups + interaction
-  minimap.js          HUD minimap + ping blip + big map overlay
-  hud.js              bars, clock, log, prompt, ping banner
-  postfx.js           bodycam shader (grain, barrel, vignette, glitch)
-  ui.js               title/pause/settings wiring
-vendor/three.module.js vendored three.js r160 (importmap 'three')
+The project includes automated layout, gameplay and browser smoke tests.
+
+Run the layout test:
+
+```bash
+npm test
 ```
 
-## Known Trade-offs
+Additional tests:
 
-- Headless/software-GL (SwiftShader) runs at 2–5 fps: movement looks slow
-  in `node tests\smoke.mjs` output — that is the renderer, not the game.
-  On real GPU hardware it runs full rate.
-- No audio, intentionally (deprioritized flag).
-- Fog is dense on purpose; far rooms vanishing into black is the point.
+```bash
+npm run smoke
+npm run smoke2
+npm run smoke3
+npm run checkleafs
+npm run checkcam
+npm run checkinv
+npm run checke
+```
+
+The smoke tests use Puppeteer Core and a compatible browser installation.
+
+---
+
+## Known Limitations
+
+- The game intentionally has no audio.
+- Performance depends on browser and GPU capabilities.
+- Software-rendered environments may experience significantly reduced frame rates.
+- Saves and settings are browser-local.
+- Graphics quality changes require starting a new run.
+
+---
+
+## Credits
+
+**THE FACILITY**
+
+Built with JavaScript and Three.js.
+
+A silent place. A long night. A building that doesn't always behave.
+
+**Good luck making it to 06:00.**
