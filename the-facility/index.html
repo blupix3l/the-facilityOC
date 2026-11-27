@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>THE FACILITY</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"></head><body>
+<canvas id="gl"></canvas>
+<div id="hud" class="hidden">
+ <div id="rec"><span class="dot"></span>REC &nbsp;CAM 01 &nbsp;<span id="clock">00:00:00</span><br><small id="room"></small></div>
+ <div id="bars"><label>HUNGER<i><b id="bH"></b></i></label><label>STAMINA<i><b id="bS"></b></i></label><label>BATTERY<i><b id="bB"></b></i></label></div>
+ <canvas id="mm" width="260" height="140"></canvas>
+ <div id="prompt"></div><div id="note"></div><div id="alert">SIGNAL</div><div id="evfx"></div>
+</div>
+<div id="fade"></div>
+<div id="main" class="screen"><h1>THE FACILITY</h1><p class="sub">Survive until daylight.</p>
+ <button id="bNew">New Game</button><button id="bCont">Continue</button><button data-go="settings">Settings</button>
+ <label class="row">Difficulty <select id="diff"><option>Casual</option><option>Standard</option><option>Nightmare</option></select></label>
+ <button data-go="credits">Credits</button><p class="tiny">WASD move · Shift sprint · F flashlight · E interact · Esc pause<br>This game has no audio.</p></div>
+<div id="settings" class="screen hidden"><h2>Settings</h2>
+ <label class="row">Brightness <input type="range" id="sBr" min="0.6" max="1.8" step="0.05"></label>
+ <label class="row">Mouse sensitivity <input type="range" id="sMs" min="0.3" max="3" step="0.1"></label>
+ <label class="row">Field of view <input type="range" id="sFov" min="60" max="100" step="1"></label>
+ <label class="row">Graphics <select id="sGq"><option>Low</option><option>Medium</option><option>High</option></select></label>
+ <label class="row">Camera effects <input type="checkbox" id="sFx"></label>
+ <label class="row">Minimap <input type="checkbox" id="sMm"></label>
+ <button data-go="back">Back</button></div>
+<div id="credits" class="screen hidden"><h2>Credits</h2><p>Design and code: generated for the OpenCode brief.<br>Rendering: three.js (MIT).</p><button data-go="back">Back</button></div>
+<div id="pause" class="screen hidden"><h2>Paused</h2><button id="bRes">Resume</button><button data-go="settings">Settings</button><button id="bQuit">Quit to menu</button></div>
+<div id="end" class="screen hidden"><p class="big">06:00</p><p>Light fills the windows. The doors are only doors.</p><button id="bEnd">Return</button></div>
+<script type="module" src="js/main.js"></script></body></html>

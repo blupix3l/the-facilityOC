@@ -1,0 +1,24 @@
+{
+  "name": "the-facility",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "THE FACILITY - first-person psychological survival horror. No audio by design.",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node tests/layout.test.mjs",
+    "smoke": "node tests/smoke.mjs",
+    "smoke2": "node tests/smoke2.mjs",
+    "smoke3": "node tests/smoke3.mjs",
+    "checkleafs": "node tests/check_leafs.mjs",
+    "checkcam": "node tests/check_cam.mjs",
+    "checkinv": "node tests/check_investigate.mjs",
+    "checke": "node tests/check_e.mjs"
+  },
+  "dependencies": {
+    "three": "0.160.1"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^22.15.0"
+  }
+}

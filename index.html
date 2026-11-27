@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>THE FACILITY</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%2307080a'/%3E%3Ccircle cx='8' cy='8' r='3.5' fill='none' stroke='%23a32e2e' stroke-width='1.5'/%3E%3Ccircle cx='8' cy='8' r='0.8' fill='%23a32e2e'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./css/style.css" />
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three.module.js" } }
+  </script>
+</head>
+<body>
+  <canvas id="game"></canvas>
+  <div id="dazed-vignette"></div>
+
+  <!-- ==================== HUD ==================== -->
+  <div id="hud" class="hidden">
+    <div id="hud-topleft">
+      <div id="hud-room">SECURITY OFFICE</div>
+      <div id="hud-date">NOV-04-2026  CAM-SEC-07</div>
+      <div id="hud-clock">00:00:00</div>
+    </div>
+    <div id="hud-topright">
+      <div id="hud-rec"><span class="dot"></span>REC</div>
+    </div>
+    <div id="hud-bars">
+      <div class="barrow"><span class="barlabel">HUNGER</span><div class="bar"><div id="bar-hunger" class="fill"></div></div></div>
+      <div class="barrow"><span class="barlabel">STAMINA</span><div class="bar"><div id="bar-stamina" class="fill"></div></div></div>
+      <div class="barrow"><span class="barlabel">BATTERY</span><div class="bar"><div id="bar-battery" class="fill"></div></div><span id="flash-state">FLASH:ON</span></div>
+    </div>
+    <div id="hud-prompt"></div>
+    <div id="hud-ping">SIGNAL PING</div>
+    <div id="hud-log"></div>
+    <canvas id="minimap" width="262" height="196"></canvas>
+  </div>
+
+  <!-- ==================== SCREENS ==================== -->
+  <div id="screens">
+    <div id="screen-loading" class="screen">
+      <div class="title-small">THE FACILITY</div>
+      <div class="muted" id="loading-msg">generating the night...</div>
+    </div>
+
+    <div id="screen-menu" class="screen hidden">
+      <div id="menu-title">THE FACILITY</div>
+      <div id="menu-sub" class="muted">bodycam unit SEC-07 &nbsp;— &nbsp;night shift &nbsp;— &nbsp;no audio</div>
+      <div id="difficulty">
+        <div class="diff-label">DIFFICULTY</div>
+        <div class="diff-row">
+          <button class="diffbtn" data-diff="casual">CASUAL</button>
+          <button class="diffbtn selected" data-diff="standard">STANDARD</button>
+          <button class="diffbtn" data-diff="nightmare">NIGHTMARE</button>
+        </div>
+      </div>
+      <div class="menu-buttons">
+        <button id="btn-new">NEW GAME</button>
+        <button id="btn-continue" disabled>CONTINUE</button>
+        <button id="btn-settings">SETTINGS</button>
+        <button id="btn-credits">CREDITS</button>
+      </div>
+      <div class="muted small">WASD move · MOUSE look · SHIFT sprint · F flashlight · E interact · ESC pause</div>
+    </div>
+
+    <div id="screen-settings" class="screen hidden">
+      <div class="screen-title">SETTINGS</div>
+      <div class="settings-grid">
+        <label>BRIGHTNESS <span id="lbl-bright">1.0</span>
+          <input type="range" id="set-bright" min="0.6" max="1.6" step="0.05" /></label>
+        <label>MOUSE SENSITIVITY <span id="lbl-sens">1.0</span>
+          <input type="range" id="set-sens" min="0.3" max="2.2" step="0.05" /></label>
+        <label>FIELD OF VIEW <span id="lbl-fov">72</span>
+          <input type="range" id="set-fov" min="55" max="100" step="1" /></label>
+        <label>GRAPHICS QUALITY
+          <select id="set-quality">
+            <option value="low">LOW</option>
+            <option value="medium">MEDIUM</option>
+            <option value="high">HIGH</option>
+          </select></label>
+        <label>CAMERA EFFECTS
+          <select id="set-effects">
+            <option value="on">BODYCAM ON</option>
+            <option value="off">FLAT / OFF</option>
+          </select></label>
+        <label>MINIMAP
+          <select id="set-minimap">
+            <option value="always">ALWAYS VISIBLE</option>
+            <option value="event">EVENTS ONLY</option>
+            <option value="off">HIDDEN</option>
+          </select></label>
+      </div>
+      <div class="muted small">graphics quality changes take effect on next run</div>
+      <button id="btn-settings-back" class="wide">BACK</button>
+    </div>
+
+    <div id="screen-credits" class="screen hidden">
+      <div class="screen-title">CREDITS</div>
+      <div class="credits-body">
+        <p>THE FACILITY — a silent place.</p>
+        <p class="muted">built with three.js</p>
+        <p class="muted">there is no sound on purpose. the sound is the room you are sitting in.</p>
+        <p class="muted small">do not feed the top hats. do not trust the doors.</p>
+        <button id="btn-credits-back" class="wide">BACK</button>
+      </div>
+    </div>
+
+    <div id="screen-pause" class="screen hidden">
+      <div class="screen-title">PAUSED</div>
+      <div class="menu-buttons">
+        <button id="btn-resume">RESUME</button>
+        <button id="btn-pause-settings">SETTINGS</button>
+        <button id="btn-quit">SAVE &amp; QUIT</button>
+      </div>
+      <div class="muted small" id="pause-note">progress is saved automatically</div>
+    </div>
+
+    <div id="screen-ending" class="screen hidden">
+      <div class="screen-title" id="end-clock">06:00</div>
+      <div id="end-text">The sun reaches the windows. The doors stay quiet.</div>
+      <div id="end-stats" class="muted"></div>
+      <button id="btn-end">RETURN</button>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
